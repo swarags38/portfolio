@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <meta name="description" content="Professional portfolio — Swarag S">
+    <title>Swarag S — Portfolio</title>
+</head>
+<body>
+    <!--Header Section Code -->
+        <header class="header">
+            <a href="#home" class="logo">Swarag S</a>
+            <i class="bx bx-menu" id="menu-icon" aria-hidden="true"></i>
+            <nav class="navbar" aria-label="Primary">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Home Section -->
+        <section id="home">
+            <div class="container home">
+                <!--img src="assets/swarag.jpg" alt="Swarag profile" class="profile-photo" onerror="this.onerror=null;this.src='assets/profile.jpg'"-->
+                <div class="hero-content">
+                    <h1>Hello — I'm <span>Swarag S</span></h1>
+                    <p class="lead">I build clean, minimal, and responsive websites focused on usability and performance.</p>
+                    <a href="#projects" class="btn">Explore Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container about">
+                <h2>About</h2>
+                <p>As a B.Tech Computer Science student with a strong interest in web development and creative problem-solving, I enjoy designing clean, responsive websites that focus on both functionality and user experience. As I continue my studies,I am particularly interested in turning simple ideas into meaningful digital solutions that are practical and visually appealing. I am currently seeking opportunities to gain real-world experience, improve my technical abilities, and contribute effectively to collaborative projects.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container skills">
+                <h2>Skills</h2>
+                <div class="skill-grid">
+                        <div class="skill-card">
+                            <i class='bx bx-code-alt skill-icon' aria-hidden="true"></i>
+                            <h3>TECHNICAL SKILLS</h3>
+                            <p>Skilled in HTML and CSS for building responsive web pages, with basic knowledge of Java and DBMS concepts including database design and queries.</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class='bx bx-chat skill-icon' aria-hidden="true"></i>
+                            <h3>LEADERSHIP</h3>
+                            <p>Strong communication skills with leadership qualities. Confident in teamwork, taking initiative, and contributing effectively to group projects.</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class='bx bx-music skill-icon' aria-hidden="true"></i>
+                            <h3>EXTRACURRICULAR ACTIVITIES</h3>
+                            <p>Actively involved in sports, building discipline, creativity, and team spirit.</p>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container projects">
+                <h2>Projects</h2>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Project 1 — ONLINE JOB PORTAL</h3>
+                        <p>I built an "ONLINE JOB PORTAL" using Java as part of Object Oriented Programming coursework. The portal helps job seekers and recruiters connect by allowing users to create profiles, upload resumes, search and filter job listings, and apply directly. Recruiters can post openings and review applications.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Project 2 — FLUTTER APP</h3>
+                        <p>Developed a Flutter app for managing personal tasks and reminders.This project strengthened my knowledge of Flutter and Dart.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Project 3 — IEEE STUDENT BRANCH WEBSITE</h3>
+                        <p>Created a responsive website for the IEEE student branch using HTML and CSS.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Project 4 — DAILY ROUTINE MANAGER </h3>
+                        <p>A basic task manager designed to organize daily activities. Users can add, update, and remove tasks while tracking their completion status.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container contact">
+                <h2>Contact</h2>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your name" required>
+                    <input type="email" placeholder="Your email" required>
+                    <textarea placeholder="Message" rows="6" required></textarea>
+                    <button type="submit" class="btn">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="social-links">
+                    <a href="mailto:swarags38@gmail.com" aria-label="Email" title="swarags38@gmail.com"><i class='bx bx-envelope'></i></a>
+                </div>
+                <p class="footer-email"><a href="mailto:swarags38@gmail.com">swarags38@gmail.com</a></p>
+                <p>© 2026 SWARAG S — Built with care</p>
+            </div>
+        </footer>
+
+        <script>
+            const menuIcon = document.getElementById('menu-icon');
+            const navbar = document.querySelector('.navbar');
+            menuIcon.addEventListener('click', () => {
+                navbar.classList.toggle('active');
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar a');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (pageYOffset >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        </script>
+            
